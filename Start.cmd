@@ -1,4 +1,8 @@
 @echo off
 cd /d "%~dp0"
-node server.cjs
-pause
+where node >nul 2>nul
+if errorlevel 1 (
+  start "" "index.html"
+  exit /b
+)
+node server.cjs || pause
